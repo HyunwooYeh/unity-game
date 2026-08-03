@@ -2,6 +2,14 @@
 
 > `Context.md`에서 이관된 세부 이력. 최신을 위에 추가. 삭제하지 않는다.
 
+## 2026-08-03 (6) — Unity MCP 연결
+- Package Manager UI 대신 **`Packages/manifest.json`에 git URL 직접 추가** → `Unity -batchmode -quit`로 해석. 클릭 없이 설치됨(`com.gamelovers.mcp-unity@bbfb1c068151`).
+- **패키지 설치 ≠ 사용 가능** — `Server~`는 TypeScript 소스라 `npm install && npm run build`가 필요하다(532 패키지, 13s). 셋업 스크립트가 이걸 자동 복구하도록 넣음: `Library/PackageCache`는 gitignore + 재생성 대상이라 캐시가 지워지면 빌드도 날아간다.
+- `.mcp.json` 작성 완료, 경로는 **상대경로**(공개 리포에 로컬 절대경로 안 남게). 재실행 멱등성 확인.
+- 구조: MCP 클라이언트 ⇄ stdio ⇄ Node 서버 ⇄ **WebSocket `ws://localhost:8090/McpUnity`** ⇄ Unity Editor.
+  즉 Unity에서 `Tools > MCP Unity > Server Window > Start Server`를 눌러야 실제로 붙는다.
+- 함정 기록: Git Bash 경로(`/c/...`)를 Windows Python에 넘기면 못 읽는다. `ls`는 되는데 python은 실패 → Windows 경로 사용.
+
 ## 2026-08-03 (5) — 게이트 1 실검증 통과
 - `=== GATE PASSED ===` exit 0. **EditMode total=1 passed=1 failed=0**. asmdef 인식·수집·실행 전 구간 확인.
 - **`&` 연산자는 Unity.exe를 기다리지 않는다** — GUI 서브시스템 실행 파일이라 즉시 반환하고 `$LASTEXITCODE`가 빈다. 게이트가 Unity 작업 중에 혼자 실패 판정했다. 조건이 조금만 달랐으면 **아직 도는데 PASS를 찍었을** 버그다(제4원칙이 거짓말하게 됨). → `Start-Process -Wait -PassThru`의 `.ExitCode`로 교체.

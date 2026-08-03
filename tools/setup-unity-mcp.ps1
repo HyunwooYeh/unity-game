@@ -40,13 +40,33 @@ if ($null -eq $pkg) {
     exit 1
 }
 
-$entry = Join-Path $pkg.FullName 'Server~\build\index.js'
+Write-Host "[OK  ] mcp-unity: $($pkg.Name)"
+
+# ── 2-b. Node 서버 빌드 (없으면 자동 복구) ──
+# Library/PackageCache 는 gitignore + 재생성 대상이라, 캐시가 지워지면 빌드도 함께 날아간다.
+# 그래서 여기서 없으면 다시 만든다 — 이 스크립트만 다시 돌리면 복구되도록.
+$serverDir = Join-Path $pkg.FullName 'Server~'
+$entry = Join-Path $serverDir 'build\index.js'
 if (-not (Test-Path $entry)) {
-    Write-Host "[FAIL] 서버 진입점 없음: $entry"
-    Write-Host "       패키지는 깔렸지만 Server~ 빌드가 없다. 패키지 문서의 서버 빌드 단계 확인."
+    Write-Host "[RUN ] 서버 빌드 없음 → npm install + build (1~2분)"
+    Push-Location $serverDir
+    try {
+        & npm install --no-fund --no-audit 2>&1 | Select-Object -Last 3 | ForEach-Object { Write-Host "       $_" }
+        if ($LASTEXITCODE -ne 0) { throw "npm install 실패 (exit $LASTEXITCODE)" }
+        & npm run build 2>&1 | Select-Object -Last 3 | ForEach-Object { Write-Host "       $_" }
+        if ($LASTEXITCODE -ne 0) { throw "npm run build 실패 (exit $LASTEXITCODE)" }
+    } catch {
+        Pop-Location
+        Write-Host "[FAIL] $_"
+        exit 1
+    }
+    Pop-Location
+}
+if (-not (Test-Path $entry)) {
+    Write-Host "[FAIL] 빌드했는데도 진입점이 없다: $entry"
     exit 1
 }
-Write-Host "[OK  ] mcp-unity: $($pkg.Name)"
+Write-Host "[OK  ] 서버 빌드 확인"
 
 # ── 3. .mcp.json 작성 (기존 서버 항목은 보존) ──
 $mcpPath = Join-Path $repo '.mcp.json'
