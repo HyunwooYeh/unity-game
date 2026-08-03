@@ -2,6 +2,13 @@
 
 > `Context.md`에서 이관된 세부 이력. 최신을 위에 추가. 삭제하지 않는다.
 
+## 2026-08-03 (8) — 기획봇 파일 툴 복구 + Hermes 재발견
+- **기획봇이 파일을 못 읽던 원인 확정**: `config.yaml`의 `agent.disabled_toolsets`에 있던 **`coding`** 한 줄. `read_file`/`write_file`/`patch`/`search_files`/`terminal`이 `coding` 툴셋에도 속해서, disabled가 enabled를 이기며 전멸했다. 7월 "Blank Slate" 설정 잔재. 제거 후 8개 툴 복구 확인.
+- **함정**: `hermes tools --summary`는 `platform_toolsets`만 보고 `disabled_toolsets`를 반영하지 않는다. CLI가 "enabled ✓"라 해도 런타임엔 없을 수 있다. 게이트웨이는 quiet_mode라 툴 목록을 로그에 안 찍어서 소스 추적이 필요했다.
+- **2단계 검증이 값을 했다**: "읽고 요약만" → 봇이 읽은 척 안 하고 "파일 도구가 없다"고 정직 보고. 한 번에 시켰으면 가짜 파일이 나왔거나 원인을 못 찾았다.
+- **★Hermes에 다중 에이전트 오케스트레이션이 내장돼 있음을 뒤늦게 발견**(현우 지적). `kanban` = SQLite 보드 + 프로필 간 공유 + 원자적 클레임 + 격리 워크스페이스, `kanban swarm` = workers→verifier→synthesizer. 오늘 손으로 만든 `handoff/from-*.md`·소유영역·디스패처와 거의 겹친다. **확인 없이 병렬 시스템을 만든 것.** 단 `kanban`도 disabled 상태이고, 켜면 dispatcher가 자동 spawn하므로 "트리거는 현우" 원칙과 충돌 — 별도 결정 필요.
+- 아직 안 켠 툴셋: `web`(기획봇 경쟁작 조사에 필요), `kanban`, `delegation`, `memory`, `todo`, `project`, `search`.
+
 ## 2026-08-03 (7) — D-1 결정: Unity 2D Animation ✅
 - **`SpriteBones_SurviveReimport` Passed (0.458s)** — 스크립트로 쓴 본 2개 체인이 강제 재임포트 후에도 이름·부모인덱스·length·position·rotation 전부 보존. 게이트 total=2 passed=2.
 - → **Spine 라이선스 구매 불필요.** 게임은 Unity 2D Animation 경로. spine-ai는 듀얼 타깃 유지.
