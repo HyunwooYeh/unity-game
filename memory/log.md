@@ -1,0 +1,35 @@
+# Log (append-only)
+
+> `Context.md`에서 이관된 세부 이력. 최신을 위에 추가. 삭제하지 않는다.
+
+## 2026-08-03 (5) — 게이트 1 실검증 통과
+- `=== GATE PASSED ===` exit 0. **EditMode total=1 passed=1 failed=0**. asmdef 인식·수집·실행 전 구간 확인.
+- **`&` 연산자는 Unity.exe를 기다리지 않는다** — GUI 서브시스템 실행 파일이라 즉시 반환하고 `$LASTEXITCODE`가 빈다. 게이트가 Unity 작업 중에 혼자 실패 판정했다. 조건이 조금만 달랐으면 **아직 도는데 PASS를 찍었을** 버그다(제4원칙이 거짓말하게 됨). → `Start-Process -Wait -PassThru`의 `.ExitCode`로 교체.
+- 조용한 성공 차단 2겹 추가: exit 0인데 결과 XML 없으면 실패 / `total==0`이면 실패.
+- 게이트 2(빌드)·3(spine)은 아직 SKIP — BuildScript.cs 미작성, Spine 에셋 없음.
+
+## 2026-08-03 (4) — Unity 오픈 / 게이트 배선
+- **Hub가 옛 경로를 기억하고 있었다** — 폴더를 옮겨도 Hub 목록은 안 따라온다. Unity가 빈 `GitHub\unity-game`을 열어 기본값 프로젝트(URP 아님, 빈 manifest)를 새로 생성했다. Hub에서 제거 후 새 경로 재등록으로 해결, 옛 폴더 삭제. 진짜 프로젝트는 무손상.
+- Unity가 `.meta` 전부 생성(Art/Audio/Prefabs/Scripts/Tests + asmdef + 스모크 테스트). 컴파일 에러 0.
+- **`.ps1`은 UTF-8 BOM 필수** — BOM 없이 쓰면 PS 5.1이 cp949로 읽어 한글 주석에서 파서 에러. `gate.ps1`·`setup-unity-mcp.ps1` 둘 다 BOM 추가로 수정.
+- `gate.ps1`에 **에디터 실행 중 가드** 추가 — 배치모드는 `Library` 락 때문에 에디터가 열려 있으면 못 돈다. 실측으로 가드 작동 확인(PID 30840 감지).
+
+## 2026-08-03 (3) — Unity 프로젝트 병합
+- 현우가 Unity Hub로 `C:\Users\hyunw\GitHub\unity-game`에 생성(6000.2.10f1 / Universal 2D / GitHub 연결 / LFS 미사용 / 공개).
+- **`Projects\unity-game`으로 합침** — 규약 파일들이 `../spine-ai`, `../agent-harness/...` 상대경로를 쓰므로 `GitHub\`에 두면 전부 깨진다. Hermes `terminal.cwd`도 이미 이 경로.
+- **대소문자 충돌**: Unity는 루트에 `Assets/`를 강제하는데 스캐폴드가 `assets/`를 썼다. Windows는 둘을 같은 이름으로 봐서 `mv`가 `assets/Assets`로 중첩시킴. → 스캐폴드 쪽을 **`art/`로 개명**하고 참조 5곳(CLAUDE.md·game-art.md·from-art.md·README.md·gate.ps1) 수정.
+- `.gitignore` = Unity 표준(github/gitignore, CC0) + 프로젝트 고유 섹션 병합, 120줄.
+- remote origin = https://github.com/HyunwooYeh/unity-game.git. 양쪽 다 커밋 0개였어서 병합이 무손실.
+- 빈 폴더(art/raw, art/spine, docs)에 `.gitkeep` — git은 빈 디렉터리를 안 남긴다.
+- 잔여 `GitHub\unity-game`에는 Library/Logs/Temp(2.7GB, 재생성 가능)만 남음.
+
+## 2026-08-03 (2) — Hermes/Slack 검증
+- `hermes tools --summary`: Slack에 file/terminal/image_gen/vision 활성 확인. `platform_toolsets.slack: [hermes-slack]`은 별칭이고 `resolve_toolset()`이 확장 → 기획봇 파일 쓰기 가능(앞선 "file 툴 없음" 판단은 오판).
+- **`hermes send` 발견** — 게이트웨이/LLM 없이 기존 봇 토큰으로 Slack·텔레그램 전송, `MEDIA:<path>` 첨부. 별도 Slack 업로드 유틸과 신규 Slack 앱이 모두 불필요해짐.
+- `terminal.cwd: .` → `C:/Users/hyunw/Projects/unity-game` (백업 config.yaml.bak.20260803_112418). `TERMINAL_CWD`는 게이트웨이 시작 시 1회 브리지되므로 재시작 필요 → `hermes gateway restart` 완료(PID 28844, Slack Socket Mode 연결 확인).
+- **자동시작 이중화 발견·해소**: 작업 스케줄러 `HermesGateway`(start_gateway_hidden.vbs)와 Startup 폴더 `Hermes_Gateway.vbs`가 둘 다 게이트웨이를 띄운다. 동시 기동 시 Socket Mode 이벤트가 라운드로빈으로 갈린다 → 스케줄러 쪽 재-Disable, Startup 항목만 유지.
+
+## 2026-08-03
+- 리포 생성. 자체 `git init`(branch=main) — 홈 디렉터리 `C:\Users\hyunw\.git`에 딸려 들어가는 것을 막기 위함.
+- 규약 확정: 소유 영역 분리 + `handoff/from-*.md` 단방향 쓰기(충돌 구조적 차단).
+- 완료 게이트를 Playwright(하네스 원본) → Unity 배치 테스트/빌드 + `spine-ai validate`로 교체.

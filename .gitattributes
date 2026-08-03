@@ -1,0 +1,47 @@
+* text=auto
+
+# ── Unity YAML 에셋 ──────────────────────────────────────────
+# eol=lf 로 고정해 Windows/CRLF 요동으로 diff가 통째로 바뀌는 것을 막는다.
+# merge=unityyamlmerge 는 Unity의 스마트 머지 도구를 쓰겠다는 선언이다.
+# (실제로 쓰려면 git config에 1회 등록 필요 — tools/README.md 참조.
+#  등록 안 해도 무해하며, 그때는 일반 텍스트 머지로 떨어진다.)
+*.unity          merge=unityyamlmerge eol=lf
+*.prefab         merge=unityyamlmerge eol=lf
+*.asset          merge=unityyamlmerge eol=lf
+*.meta           merge=unityyamlmerge eol=lf
+*.controller     merge=unityyamlmerge eol=lf
+*.anim           merge=unityyamlmerge eol=lf
+*.overrideController merge=unityyamlmerge eol=lf
+*.mat            merge=unityyamlmerge eol=lf
+*.physicMaterial merge=unityyamlmerge eol=lf
+*.physicsMaterial2D merge=unityyamlmerge eol=lf
+*.playable       merge=unityyamlmerge eol=lf
+*.mask           merge=unityyamlmerge eol=lf
+*.terrainlayer   merge=unityyamlmerge eol=lf
+*.signal         merge=unityyamlmerge eol=lf
+
+# ── 텍스트 ───────────────────────────────────────────────────
+*.cs             text diff=csharp
+*.asmdef         text
+*.shader         text
+*.json           text
+*.md             text
+*.ps1            text eol=crlf
+
+# ── 바이너리 (diff/머지 시도 금지) ───────────────────────────
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.psd  binary
+*.psb  binary
+*.tga  binary
+*.wav  binary
+*.mp3  binary
+*.ogg  binary
+*.fbx  binary
+*.ttf  binary
+*.otf  binary
+*.dll  binary
+*.pdf  binary
+*.unitypackage binary
