@@ -4,7 +4,22 @@
 
 ---
 
-## D-1. 2D 스켈레톤 애니메이션: Spine vs Unity 2D Animation ⚠️ 미결
+## D-1. 2D 스켈레톤 애니메이션: Spine vs Unity 2D Animation ✅ 결정 = Unity (2026-08-03)
+
+> **검증 통과.** `SpriteBones_SurviveReimport` (Assets/Tests/EditMode/SpriteBonePersistenceTest.cs) — 0.458s, Passed.
+> 스크립트로 쓴 본 2개 체인이 `ImportAssetOptions.ForceUpdate` 강제 재임포트 후에도
+> 이름·부모 인덱스·length·position·rotation 전부 보존됐다.
+> **커뮤니티에 있던 "에디터 스크립트 수정이 영속화 안 된다"는 우려는 우리 경로에서는 해당 없음.**
+>
+> 핵심 조건: `provider.Apply()`만으로는 디스크에 안 내려간다. `EditorUtility.SetDirty(importer)` +
+> `importer.SaveAndReimport()`까지 해야 `.meta`에 박힌다. 어댑터 구현 시 이 순서를 지킬 것.
+>
+> 이 테스트는 **지우지 말 것** — 게이트에 남아 있어야 Unity 업데이트로 깨질 때 즉시 잡힌다.
+>
+> **결론: Spine 라이선스 구매 불필요. 게임은 Unity 2D Animation으로 간다.**
+> spine-ai는 듀얼 타깃 유지(Spine 출력은 검증 자산·포트폴리오용으로 남김).
+
+### 아래는 결정에 이르기까지의 조사 기록
 
 **왜 지금 정해야 하나**: 아트 파이프라인의 출력 포맷이 갈린다. 나중에 바꾸면 리깅 결과를 전부 다시 만들어야 한다.
 

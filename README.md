@@ -9,7 +9,7 @@
 ```
 docs/       기획 산출물 (기획봇만 씀)
 art/        아트 원본·Spine 출력 (아트봇만 씀). Unity의 Assets/ 와 충돌해서 이름을 뗐다
-Assets/     Unity 프로젝트 (개발봇. Sprites/ 만 아트봇)
+Assets/     Unity 프로젝트 (개발봇. Art/·Audio/ 만 아트봇)
 tools/      게이트 스크립트 (개발봇)
 handoff/    봇 간 인계 — 각자 자기 파일에만 씀
 memory/     Brief(현우) · Context · log

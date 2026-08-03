@@ -21,7 +21,7 @@ tools: Glob, Grep, Read, Edit, Write, Bash
 Brief의 아트 스타일 제약을 반드시 확인한다. 없으면 진행하지 말고 `from-art.md`에 질문을 남긴다.
 
 ## 쓰기 허용
-`art/`, `Assets/Sprites/`, `handoff/from-art.md`, `memory/Context.md`·`log.md`.
+`art/`, `Assets/Art/`, `Assets/Audio/`, `handoff/from-art.md`, `memory/Context.md`·`log.md`.
 
 ## 파이프라인
 1. 프롬프트: Ollama에 JSON Schema 제약 디코딩으로 요청 (아트가 외부로 나가지 않는다)
