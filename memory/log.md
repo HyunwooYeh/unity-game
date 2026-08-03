@@ -2,6 +2,17 @@
 
 > `Context.md`에서 이관된 세부 이력. 최신을 위에 추가. 삭제하지 않는다.
 
+## 2026-08-03 (7) — D-1 결정: Unity 2D Animation ✅
+- **`SpriteBones_SurviveReimport` Passed (0.458s)** — 스크립트로 쓴 본 2개 체인이 강제 재임포트 후에도 이름·부모인덱스·length·position·rotation 전부 보존. 게이트 total=2 passed=2.
+- → **Spine 라이선스 구매 불필요.** 게임은 Unity 2D Animation 경로. spine-ai는 듀얼 타깃 유지.
+- 어댑터 구현 시 필수 순서: `SetBones()` → `provider.Apply()` → **`EditorUtility.SetDirty(importer)` + `importer.SaveAndReimport()`**. `Apply()`만으로는 디스크에 안 내려간다.
+- 이 테스트는 영구 회귀 테스트로 남긴다 — Unity 업데이트로 깨지면 즉시 잡힌다.
+- 덤: `Unity.2D.IK.Runtime` 존재(spine-ai의 IK 발접지도 옮길 자리 있음), `Unity.2D.Animation.Samples.*` 존재(Boris.psd·Plunkah.psd를 Package Manager > Samples로 정식 확보 가능).
+
+## 2026-08-03 (6-b) — MCP가 안 붙은 진짜 이유
+- `.mcp.json`은 **프로젝트 스코프**라 Claude Code가 시작된 디렉터리에서만 찾는다. 이 세션은 `Projects\`에서 열려 `Projects\unity-game\.mcp.json`을 볼 수 없었다.
+- **재시작만으로는 안 붙는다 — 새 세션을 `unity-game\`에서 열어야 한다.** 프로젝트 스코프 MCP는 첫 사용 시 승인 프롬프트가 뜬다(정상).
+
 ## 2026-08-03 (6) — Unity MCP 연결
 - Package Manager UI 대신 **`Packages/manifest.json`에 git URL 직접 추가** → `Unity -batchmode -quit`로 해석. 클릭 없이 설치됨(`com.gamelovers.mcp-unity@bbfb1c068151`).
 - **패키지 설치 ≠ 사용 가능** — `Server~`는 TypeScript 소스라 `npm install && npm run build`가 필요하다(532 패키지, 13s). 셋업 스크립트가 이걸 자동 복구하도록 넣음: `Library/PackageCache`는 gitignore + 재생성 대상이라 캐시가 지워지면 빌드도 날아간다.

@@ -15,9 +15,10 @@ Unity가 루트에 `Assets/`를 강제하는데 Windows는 대소문자를 구�
 - 검수 2축: 코드=Codex, 기획·아트=Gemini
 
 ## 다음 단계
-1. 현우: Unity Hub로 프로젝트 생성 (`tools/README.md` 참조)
-2. 현우: `memory/Brief.md` 채우기 (기획봇 초안 → 현우 확정)
-3. `tools/gate.ps1` 실검증 (Unity 프로젝트 생성 후에만 가능)
+1. **새 세션을 `C:\Users\hyunw\Projects\unity-game` 에서 열 것** — `.mcp.json`이 프로젝트 스코프라 여기서 열어야 mcp-unity가 붙는다. 붙으면 에디터를 닫지 않고 `run_tests`로 게이트를 돌릴 수 있다.
+2. `memory/Brief.md` 채우기 (기획봇 초안 → 현우 확정) — **지금 최대 병목.** 이게 비면 세 봇이 서로 다른 게임을 만든다.
+3. 게이트 2(빌드) 배선: `Assets/Editor/BuildScript.cs`의 `BuildScript.PerformBuild`
+4. spine-ai → Unity 어댑터 착수 (D-1 확정으로 착수 가능)
 
 ## 미해결 / 블로커
 - **Unity 프로젝트 본체 없음** — 게이트 전부 미검증
