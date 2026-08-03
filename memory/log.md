@@ -2,6 +2,39 @@
 
 > `Context.md`에서 이관된 세부 이력. 최신을 위에 추가. 삭제하지 않는다.
 
+## 2026-08-03 (12) — 근거 기반 Roblox/유즈맵 시장 메모
+- 현우가 "기획력=근거"라고 지적. 장르 규모, 예측 수요, 예측 수익, 플랫폼 입력 장치까지 포함해야 한다고 피드백.
+- Roblox 공개 API를 직접 호출해 `top-playing-now`, `top-trending`, 검색어별 CCU/좋아요율을 수집.
+- 문서 작성: `docs/ROBLOX-MARKET-DUE-DILIGENCE.md`.
+- 핵심 실측: `+1 Speed Keyboard Escape` 244,614 CCU / 좋아요율 97.4% / Top Playing Now 상위권. `keyboard escape` 파생도 2k~11k CCU 존재.
+- 결론 변경: 1호 추천은 `키보드 탈출` 카피가 아니라 **키 입력이 맵을 바꾸는 퍼즐 오비**. 2순위는 `NPC인 척 숨바꼭질`, 3순위는 유즈맵식 비대칭 디펜스.
+- `엄마가 컴퓨터 끄러 온다`, 순수 `내가 친 글자가 몬스터가 된다`는 근거 부족으로 폐기/부분 기믹화.
+
+## 2026-08-03 (12) — 툴셋 3건 + Claude 프로필 판정
+- **`web` 활성화**: `disabled_toolsets`에서 제거 + `web.backend: ddgs`(DuckDuckGo, API 키 불필요) 추가. 기획봇 경쟁작 실검증이 가능해짐 — (10)번 항목의 미검증 사유가 해소.
+- **`kanban` 활성화하되 자동 실행은 차단**: `dispatch_in_gateway: false` / `auto_decompose: false` / `max_in_progress: 1`. 보드·클레임·의존성은 쓰되 **워커 spawn 트리거는 사람이 쥔다**("트리거는 현우" 원칙 유지). 신뢰 쌓이면 `dispatch_in_gateway`만 올리면 됨. 참고: `kanban_*` 툴은 워커 컨텍스트(`HERMES_KANBAN_TASK`)에서만 열리므로 일반 세션 툴 목록에 안 보이는 게 정상.
+- **★Claude를 Hermes 프로필로 쓰는 건 불가 판정**: `HTTP 400 — Third-party apps now draw from your extra usage, not your plan limits`. Anthropic이 서드파티 OAuth를 플랜 한도 밖(추가 과금)으로 돌렸다. Codex OAuth는 정상인데 Anthropic만 막힘.
+  → **최종 배치 확정**: Claude=Claude Code(텔레그램), GPT=Hermes 프로필(Slack), Gemini=`agy` CLI. **"3개 구독 AI 한 채널 통합"은 불가능** — Discord 전환으로도 해결 안 됨.
+- 프로필 이름을 `claude`→`claude-worker`로 개명: Hermes가 동명 래퍼를 만들면 Claude Code의 `claude` 명령과 충돌하고 텔레그램 봇(`claude -p`)까지 깨진다. 실제 래퍼는 생성 안 됐지만 잠복 위험 제거.
+
+## 2026-08-03 (11) — 기획 튜닝 노트
+- 현우 피드백: 이전 Roblox 기획들이 신선하지 않고 기획력이 약해 보인다는 지적.
+- 수용: `방과후 알바왕`은 폐기, `컴퓨터 속 탈출 월드`는 보류. 둘 다 안전한 장르 스킨 수준.
+- 튜닝 문서 작성: `docs/PLANNING-TUNING-NOTES.md`.
+- 새 기준: 배경 스킨이 아니라 조작/규칙 자체가 콘셉트를 먹어야 함.
+- 새 후보: `엄마가 컴퓨터 끄러 온다`, `내가 친 글자가 몬스터가 된다`, `내 친구가 내 키보드다`, `내 아바타가 NPC인 척 해야 한다`.
+
+## 2026-08-03 (10) — 플랫폼 역수입 전략 메모
+- 현우 의견: Roblox 핫게임만 볼 게 아니라 `키보드 탈출`류, 워3/스타 유즈맵, iOS/AOS 출시작 중에서 고르거나 Roblox 히트작을 모바일로 가져오는 방향도 고려.
+- 메모 작성: `docs/PLATFORM-ARBITRAGE-MEMO.md` — Roblox/유즈맵/모바일 간 역수입 비교.
+- 1차 추천을 `방과후 알바왕`에서 **컴퓨터 속 탈출 월드**로 변경. 이유: 썸네일 강함, MVP 작음, Roblox→모바일 이식 쉬움.
+- 단, 현재 세션에 웹 검색 도구가 없어 `키보드 탈출` 실제 수치/구조는 미검증. 웹 도구 활성화 후 경쟁작 실검증 필요.
+
+## 2026-08-03 (9) — Roblox 사이드 프로젝트 초안
+- 현우 요청: "로블록스로도 돈 많이들 벌던데 기획 하나 사이드 프로젝트 느낌으로 해볼래?"
+- 초안 작성: `docs/ROBLOX-SIDE-PROJECT.md` — **방과후 알바왕**. Roblox용 `Simulator/Tycoon + 방 꾸미기 + 친구 과시` 구조.
+- Unity 본 프로젝트와 별도 실험으로 정의. 아직 개발·아트 핸드오프 없음 — 현우가 방향 승인 후 진행.
+
 ## 2026-08-03 (8) — 기획봇 파일 툴 복구 + Hermes 재발견
 - **기획봇이 파일을 못 읽던 원인 확정**: `config.yaml`의 `agent.disabled_toolsets`에 있던 **`coding`** 한 줄. `read_file`/`write_file`/`patch`/`search_files`/`terminal`이 `coding` 툴셋에도 속해서, disabled가 enabled를 이기며 전멸했다. 7월 "Blank Slate" 설정 잔재. 제거 후 8개 툴 복구 확인.
 - **함정**: `hermes tools --summary`는 `platform_toolsets`만 보고 `disabled_toolsets`를 반영하지 않는다. CLI가 "enabled ✓"라 해도 런타임엔 없을 수 있다. 게이트웨이는 quiet_mode라 툴 목록을 로그에 안 찍어서 소스 추적이 필요했다.
