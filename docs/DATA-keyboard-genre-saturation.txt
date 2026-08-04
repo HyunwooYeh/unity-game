@@ -1,0 +1,26 @@
+# 키보드 장르 포화도 실측 — 2026-08-04 13:0x 스냅샷
+# 출처: apis.roblox.com/search-api/omni-search
+# 질의: 'keyboard escape', '+1 speed', '+1 jump', 'keycap', 'speed escape obby'
+# 주의: 스냅샷이다. 평균 아님. 원본은 전날 21시 294,235 → 지금 167,012 (-43%, 일중 변동)
+
+전체 수집 146개 / 키보드계열 56개
+
+키보드계열 CCU 합계: 225,434
+  10k+     :  2개 / CCU합 179,049
+  2k~10k   :  7개 / CCU합 36,019
+  500~2k   :  6개 / CCU합 6,524
+  <500     : 41개 / CCU합 3,842
+
+상위 12개:
+  167,012 |  +1 Speed Keyboard Escape | Candy & Chocolate
+   12,037 | [X2] +1 Backflip Keyboard Escape
+    9,080 | +1 Speed Slime Keyboard Escape
+    8,174 | 🧼 Clean Your Keycaps [UPD]
+    5,912 | +1 Speed Honey ASMR | Keyboard Catalog
+    5,355 | +1 Speed Keyboard Escape | Underwater
+    2,556 | +1 Speed Zombie Keyboard Escape 
+    2,487 | Keyboard Bridge Wars! 🧱
+    2,455 | [X10] +1 Jump Keyboard Escape | Chocolate & Candy
+    1,468 | Paint My Keyboard! 🎨
+    1,272 | +1 Double Jump Keyboard Escape
+    1,180 | Keyboard Color Bridge
