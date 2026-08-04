@@ -10,9 +10,18 @@
 ## 소유 영역 — 남의 폴더에 쓰지 않는다
 | 봇 | 쓰기 허용 | 읽기 |
 |---|---|---|
-| 기획 | `docs/`, `handoff/from-plan.md` | 전체 |
+| 기획 | `docs/` (단 `docs/REVIEW-*` 제외), `handoff/from-plan.md` | 전체 |
 | 아트 | `art/`, `Assets/Art/`, `Assets/Audio/`, `handoff/from-art.md` | 전체 |
 | 개발 | `Assets/` (`Art/`·`Audio/` 제외), `tools/`, `handoff/from-dev.md` | 전체 |
+| **검수** | **`docs/REVIEW-*.md` 만** | 전체 |
+
+### 검수 — 생산자는 자기 산출물을 통과시킬 수 없다
+- 코드 = Codex / 기획·아트 = Gemini. 호출은 `../agent-harness/dispatcher/call_worker.py <role> <브리프>`
+- 검수 산출물은 **`docs/REVIEW-<대상>.md`**. **생산자는 이 파일을 덮어쓰지 못한다.**
+- **반려 판정이 나오면 그 산출물은 "완료"가 아니다.** 생산자는 둘 중 하나를 한다:
+  1. 수정본을 내거나
+  2. `docs/REBUTTAL-<대상>.md` 로 반박한다 (REVIEW 파일은 그대로 둔다)
+- 검수자는 쓰기 권한이 없다(`write_policy: none`). 판정만 낸다.
 
 ### Assets/ 구조 — 유형별 분류 (Unity 사실상 표준)
 ```
