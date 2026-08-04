@@ -10,6 +10,13 @@
   → log.md가 규약을 실제로 바꾼 **첫 사례**. 그동안은 쌓이기만 했다.
 - 확인된 제약: **봇 자기 메시지는 에이전트를 트리거하지 않는다**(`hermes send`로 올린 글엔 기획봇이 반응 안 함). 트리거하려면 사람 계정의 `@hermes` 멘션이 필요하다.
 
+## 2026-08-04 (15) — 키보드 장르 포화도 56개 실측 반영
+- 현우 지시: `docs/DATA-keyboard-genre-saturation.txt` 읽고, 56개 중 41개(73%)가 500 CCU 미만인 점, 비-`+1` 키보드 게임도 1k~8k를 먹는 점, `+1 Keyboard Escape` 변종이 이미 붐비는 점을 반영해 후보를 하나로 재선정.
+- 데이터 확인: 키보드계 56개 / 총 CCU 225,434 / 10k+ 2개가 CCU 79.4% 점유 / <500 41개가 개수 73.2%.
+- 재검토 문서 작성: `docs/REASSESS-keyboard-genre-saturation.md`.
+- 결론: `+1 Key Power Keyboard Escape`는 폐기/보류. 1순위는 **Clean Your Keycaps 인접 공간**.
+- 새 후보: `Keyboard Workshop` — 키보드를 청소·칠하기·튜닝해서 주문을 처리하는 ASMR/제작/꾸미기 게임. 목표는 300 최소 유의미, 500 1차 성공, 1.5k~2.5k 강한 성공, 8k 근접 대박 후보로 재설정.
+
 ## 2026-08-03 (14) — Roblox due diligence 검수 반려 대응
 - 현우 지시: `docs/REVIEW-roblox-due-diligence.md` 독립 검수 반려를 읽고, 별도 문서로 반박/수정. 검수 파일은 덮어쓰지 말 것.
 - 검수 핵심: 실측 파생작은 전부 `+1 Speed / +1 Jump` 성장 루프인데, 기획안은 성장 루프를 빼고 퍼즐 오비로 장르를 바꿨다는 지적.
